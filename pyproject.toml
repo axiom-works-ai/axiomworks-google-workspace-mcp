@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "axiomworks-google-workspace-mcp"
+version = "0.1.0"
+description = "Comprehensive MCP server for Google Calendar + Gmail — event management, email search/send, scheduling, labels, and more."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Axiom Works AI", email = "dev@axiomworks.ai" },
+]
+keywords = ["mcp", "google", "calendar", "gmail", "workspace", "claude", "ai", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Email",
+    "Topic :: Office/Business :: Scheduling",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "google-api-python-client>=2.100.0",
+    "google-auth-oauthlib>=1.0.0",
+    "google-auth-httplib2>=0.2.0",
+    "click>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/axiom-works-ai/axiomworks-google-workspace-mcp"
+Repository = "https://github.com/axiom-works-ai/axiomworks-google-workspace-mcp"
+Issues = "https://github.com/axiom-works-ai/axiomworks-google-workspace-mcp/issues"
+
+[project.scripts]
+axiomworks-google-workspace-mcp = "axiomworks_google_workspace_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/axiomworks_google_workspace_mcp"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
